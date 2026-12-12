@@ -1,0 +1,36 @@
+# SPDX-License-Identifier: GPL-3.0-only
+# NIGHTSHIFT branch validation: build the prototype profile as Optimist classic.
+name: NIGHTSHIFT validation
+
+on:
+  push:
+    branches: [nightshift]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  PYTHONUNBUFFERED: "1"
+
+jobs:
+  classic-profile:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Set up the native toolchain and SDK
+        run: python tools/optimist.py setup --yes --no-emu
+      - name: Validate and budget NIGHTSHIFT
+        run: python tools/optimist.py config --profile nightshift --budget
+      - name: Build NIGHTSHIFT (classic firmware target)
+        run: python tools/optimist.py build --profile nightshift --classic --summary build/nightshift-summary.json
+      - name: Upload build summary
+        uses: actions/upload-artifact@v4
+        with:
+          name: nightshift-build-summary
+          path: build/nightshift-summary.json
+          if-no-files-found: error
+          retention-days: 7
