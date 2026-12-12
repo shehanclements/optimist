@@ -28,8 +28,11 @@ It enables:
 - FM6 with bass, keys and pads voice packs for FM bass and melodic sounds.
 - SLICE for break chopping.
 - The built-in drum synth for the dedicated drum track.
-- Patterns, note recording, note generation, quantisation, motion, microtiming, fills, conditions and sequencer tools.
-- USB audio and CPU guard.
+- The dedicated drum track and its built-in synthesized kits.
+- Per-project patterns/scenes and note generators.
+- USB audio, save-while-playing and CPU guard.
+
+The earlier draft listed several sequencer switches that are not present in this version of the builder registry; those unsupported entries were removed. The profile is now aligned to the registry, but it still needs the builder's real validation, budget estimate and a successful compile.
 
 This is a configuration target, not proof that the resulting firmware fits or works. Its exact flash, SRAM, pool and CPU costs still need to be measured. The builder's configuration validation and host tests must be run before the profile can be treated as build-ready.
 
@@ -62,6 +65,7 @@ The repository's build documentation says native builds are supported on macOS a
 
 - Repository fork: `shehanclements/optimist`
 - Development branch: `nightshift`
-- Initial NIGHTSHIFT profile committed; validation/build not yet run
+- NIGHTSHIFT profile corrected to use registered builder keys; a branch-only GitHub Actions workflow now attempts validation and a classic-target build
+- Validation/build result: pending; no successful compile is claimed yet
 - Device: CHOPPAH installed; stock backup retained separately
 - NIGHTSHIFT firmware: not yet built or installed
